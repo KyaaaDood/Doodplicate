@@ -1,0 +1,46 @@
+api = 1
+id = "doodplicate"
+name = "Doodplicate"
+homepage = "https://github.com/KyaaaDood/Doodplicate"
+version = "1.0.0"
+author = "KyaaaDood"
+license = "MIT"
+description = "Finds games you own more than once across stores, keeps one by your store priority and tags the rest as duplicates."
+main = "main.js"
+
+[permissions.library]
+read = ["games", "playtime", "hidden"]
+write = ["categories", "hidden"]
+
+[permissions.network]
+hosts = ["store.steampowered.com", "catalog.gog.com", "id.twitch.tv", "api.igdb.com", "www.wikidata.org"]
+rate = "2/s"
+
+[permissions.files]
+export = true
+
+[[settings]]
+key = "igdbClientId"
+type = "text"
+label = "IGDB: Client ID"
+help = "Optional. Create a free application at dev.twitch.tv to check matches on IGDB."
+
+[[settings]]
+key = "igdbClientSecret"
+type = "secret"
+label = "IGDB: Client Secret"
+
+[[contributes.commands]]
+id = "open"
+label = "Doodplicate"
+icon = "copy"
+
+[[contributes.nav_pages]]
+id = "dedupe"
+label = "Doodplicate"
+icon = "copy"
+surface = "dedupe"
+
+[translations.es]
+"Finds games you own more than once across stores, keeps one by your store priority and tags the rest as duplicates." = "Detecta juegos repetidos entre tiendas, deja uno según tu prioridad de tiendas y marca el resto como duplicados."
+"Optional. Create a free application at dev.twitch.tv to check matches on IGDB." = "Opcional. Crea una aplicación gratuita en dev.twitch.tv para verificar en IGDB."
